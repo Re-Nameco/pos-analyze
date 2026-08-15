@@ -1,0 +1,20 @@
+[Unit]
+Description=Discord Webhook LMStudio Analyzer Bot
+After=network.target
+
+[Service]
+Type=simple
+# Change to the user running the bot on your server
+User=ubuntu
+# Path to the directory where you copied the bot files
+WorkingDirectory=/home/ubuntu/discord_lmstudio_bot
+# Make sure to point to the python executable in your virtual environment
+ExecStart=/home/ubuntu/discord_lmstudio_bot/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+
+# Environment variables can also be loaded directly here if not using .env
+# Environment=DISCORD_BOT_TOKEN=...
+
+[Install]
+WantedBy=multi-user.target
